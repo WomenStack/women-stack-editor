@@ -15,10 +15,18 @@ interface CustomCSSProperties {
 
 export type ExtendedProperties = PropertiesHyphen & CustomCSSProperties
 
+export interface HeadingLogo {
+  src: string
+  alt?: string
+  levels?: number[]
+  width?: string
+}
+
 export interface Theme {
   base: ExtendedProperties
   block: Record<Block, ExtendedProperties>
   inline: Record<Inline, ExtendedProperties>
+  headingLogo?: HeadingLogo
 }
 
 export interface IOpts {
