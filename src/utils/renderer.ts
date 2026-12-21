@@ -371,7 +371,9 @@ export function initRenderer(opts: IOpts) {
     parseFrontMatterAndContent,
     buildReadingTime,
     createContainer(content: string) {
-      return styledContent(`container`, content, `section`)
+      const header = opts.theme.headerHtml ?? ``
+      const footer = opts.theme.footerHtml ?? ``
+      return styledContent(`container`, header + content + footer, `section`)
     },
   }
 }
