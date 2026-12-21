@@ -9,7 +9,8 @@ const defaultTheme: Theme = {
     src: `https://women-stack-editor.vercel.app/assets/images/womenstack-logo.png`,
     alt: `WomenStack`,
     levels: [1, 2],
-    width: `100px`,
+    // Matches the logo size in the WeChat weekly template (58x46).
+    width: `58px`,
   },
   base: {
     '--md-primary-color': `#000000`,
@@ -20,9 +21,9 @@ const defaultTheme: Theme = {
     container: {},
     // 一级标题
     h1: {
-      'margin': `0.5em auto 1em`,
+      'margin': `4px auto 1em`,
       'color': `hsl(var(--foreground))`,
-      'font-size': `1.2em`,
+      'font-size': `20px`,
       'font-weight': `bold`,
       'text-align': `center`,
     },
@@ -31,9 +32,9 @@ const defaultTheme: Theme = {
       'display': `table`,
       'padding': `0 1em`,
       // 'border-bottom': `2px solid var(--md-primary-color)`,
-      'margin': `0.5em auto 1em`,
+      'margin': `4px auto 1em`,
       'color': `hsl(var(--foreground))`,
-      'font-size': `1.5em`,
+      'font-size': `20px`,
       'font-weight': `bold`,
       'text-align': `center`,
     },
