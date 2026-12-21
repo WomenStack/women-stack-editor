@@ -222,8 +222,12 @@ export function initRenderer(opts: IOpts) {
       }
       // A real <img>, not a CSS background-image, so the transparent PNG
       // keeps its alpha channel when copied into WeChat (dark mode).
-      const marginTop = depth === 1 ? `2em` : `1em`
-      const img = `<img src="${escapeHtml(logo.src)}" alt="${escapeHtml(logo.alt ?? ``)}" style="display: block; width: ${escapeHtml(logo.width ?? `100px`)}; max-width: 100%; height: auto; margin: 0 auto; background: transparent;" />`
+      const marginTop = depth === 1 ? `24px` : `20px`
+      const width = logo.width ?? `100px`
+      // The width attribute matters: WeChat drops the style width on paste
+      // and would otherwise blow the logo up to a large percentage width.
+      const widthAttr = /^\d+$/.test(width.replace(/px$/, ``)) ? ` width="${width.replace(/px$/, ``)}"` : ``
+      const img = `<img src="${escapeHtml(logo.src)}" alt="${escapeHtml(logo.alt ?? ``)}"${widthAttr} style="display: block; width: ${escapeHtml(width)}; max-width: 100%; height: auto; margin: 0 auto; background: transparent;" />`
       return `<p style="text-align: center; margin: ${marginTop} auto 0;">${img}</p>${styledContent(tag, text)}`
     },
 
