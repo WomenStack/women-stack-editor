@@ -27,6 +27,10 @@ export interface Theme {
   block: Record<Block, ExtendedProperties>
   inline: Record<Inline, ExtendedProperties>
   headingLogo?: HeadingLogo
+  // Fixed HTML prepended/appended to the rendered article (e.g. the weekly
+  // header GIF and footer), so copying into WeChat carries them along.
+  headerHtml?: string
+  footerHtml?: string
 }
 
 export interface IOpts {
