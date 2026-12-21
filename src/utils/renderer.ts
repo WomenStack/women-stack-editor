@@ -216,7 +216,15 @@ export function initRenderer(opts: IOpts) {
     heading({ tokens, depth }: Tokens.Heading) {
       const text = this.parser.parseInline(tokens)
       const tag = `h${depth}`
-      return styledContent(tag, text)
+      const logo = opts.theme.headingLogo
+      if (!logo || !(logo.levels ?? [1]).includes(depth)) {
+        return styledContent(tag, text)
+      }
+      // A real <img>, not a CSS background-image, so the transparent PNG
+      // keeps its alpha channel when copied into WeChat (dark mode).
+      const marginTop = depth === 1 ? `2em` : `1em`
+      const img = `<img src="${escapeHtml(logo.src)}" alt="${escapeHtml(logo.alt ?? ``)}" style="display: block; width: ${escapeHtml(logo.width ?? `100px`)}; max-width: 100%; height: auto; margin: 0 auto; background: transparent;" />`
+      return `<p style="text-align: center; margin: ${marginTop} auto 0;">${img}</p>${styledContent(tag, text)}`
     },
 
     paragraph({ tokens }: Tokens.Paragraph): string {

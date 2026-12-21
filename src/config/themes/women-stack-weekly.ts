@@ -1,6 +1,16 @@
 import type { Theme } from '@/types'
 
 const defaultTheme: Theme = {
+  // Rendered as a real <img> above h1/h2 (see renderer.ts) instead of a CSS
+  // background-image: WeChat flattens background images to a white background
+  // when copying into the official-account editor, which breaks dark mode.
+  // The src must stay an absolute https URL so it survives the copy.
+  headingLogo: {
+    src: `https://women-stack-editor.vercel.app/assets/images/womenstack-logo.png`,
+    alt: `WomenStack`,
+    levels: [1, 2],
+    width: `100px`,
+  },
   base: {
     '--md-primary-color': `#000000`,
     'text-align': `left`,
@@ -10,38 +20,22 @@ const defaultTheme: Theme = {
     container: {},
     // 一级标题
     h1: {
-      'margin': `2em auto 1em`,
+      'margin': `0.5em auto 1em`,
       'color': `hsl(var(--foreground))`,
       'font-size': `1.2em`,
       'font-weight': `bold`,
       'text-align': `center`,
-      'position': `relative`,
-      'padding-top': `120px`,
-      // 'background-image': `url('http://8.138.185.167/womenstack.png')`,
-      // 'background-repeat': `no-repeat`,
-      // 'background-position': `center top`,
-      'background-size': `100px 100px`,
-      // 'background-color': `transparent !important`,
-      // 'mix-blend-mode': `normal`,
-      // 'filter': `brightness(1)`,
-      'background': `url('http://8.138.185.167/womenstack.png')  no-repeat center top !important`,
     },
 
     h2: {
       'display': `table`,
       'padding': `0 1em`,
       // 'border-bottom': `2px solid var(--md-primary-color)`,
-      'margin': `1em auto 1em`,
+      'margin': `0.5em auto 1em`,
       'color': `hsl(var(--foreground))`,
       'font-size': `1.5em`,
       'font-weight': `bold`,
       'text-align': `center`,
-      'background-image': `url('http://8.138.185.167/womenstack.png') !important`,
-      'background-repeat': `no-repeat`,
-      'background-position': `top center`,
-      'background-size': `4em`,
-      'padding-top': `4em`,
-      'gap': `1em`,
     },
 
     // 二级标题
