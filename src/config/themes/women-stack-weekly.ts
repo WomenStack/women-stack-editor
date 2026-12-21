@@ -18,19 +18,34 @@ const defaultTheme: Theme = {
   // em multipliers. Image widths need width attributes for WeChat paste.
   // The WeChat account card cannot be carried by copied HTML and stays a
   // manual insertion in the backend, after this footer.
-  headerHtml: `<p style="text-align: center; margin: 0 auto;"><img src="https://women-stack-editor.vercel.app/assets/images/weekly-header.gif" alt="WomenStack" width="578" style="display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto;" /></p>`,
-  footerHtml: [
-    `<p style="text-align: center; margin: 20px auto 0;"><img src="https://women-stack-editor.vercel.app/assets/images/womenstack-logo.png" alt="WomenStack" width="58" style="display: block; width: 58px; max-width: 100%; height: auto; margin: 0 auto; background: transparent;" /></p>`,
-    `<p style="text-align: center; margin: 4px auto 1em; font-size: 1.25em; font-weight: bold; color: #000000;">写在最后</p>`,
-    `<p style="margin: 0.5em 8px; line-height: 1.75; color: #333333;">《巫思周刊》——由 WomenStack 百栈百盛技术社群为你精心准备的全栈技术成长读物。本周刊每周为你精选优质内容，涵盖五个特色栏目：</p>`,
-    `<p style="text-align: center; margin: 1em 8px; line-height: 2; color: #333333;"><strong>【热点资讯】</strong>聚焦行业热点和最新动态<br /><strong>【深度好文】</strong>精选优质文章和深度知识<br /><strong>【开源宝藏】</strong>推荐优质项目与实战案例<br /><strong>【提效工具】</strong>分享实用工具和提效资源<br /><strong>【灵感补给】</strong>传递书影音讯和创意灵感</p>`,
-    `<p style="margin: 0.5em 8px; line-height: 1.75; color: #333333;">期待与你一起，在严谨的技术探讨中保持开放视野，在代码之外发现更多可能性。</p>`,
-    `<p style="margin: 0.5em 8px; line-height: 1.75; color: #333333;">我们下周见！</p>`,
-    `<section style="margin: 1.5em 8px; padding: 0.5em 1em; border-left: 3px solid #fbb90f; text-align: center; line-height: 2; color: #333333;"><p style="margin: 0; font-size: 1.25em; font-weight: bold;">如果你</p><p style="margin: 0;">想成为更好的工程师<br />想探索更多技术领域<br />想认识志同道合的伙伴<br />想获得职业发展的真诚建议<br />想解决实际工作中的技术难题<br />想用自己的文章<br />点亮更多女性的技术之路<br />共同扩大女性在技术领域的声音<br />……</p></section>`,
-    `<p style="text-align: center; margin: 1em auto; font-weight: bold; color: #000000;">👇欢迎扫码加入我们的社群👇</p>`,
-    `<section style="margin: 0 8px; padding: 16px 8px; background: #f5f5f5; border-radius: 12px;"><table style="margin: 0 auto; border-collapse: collapse;"><tr><td style="vertical-align: middle; text-align: center; color: #999999; letter-spacing: 2px; line-height: 1.6; padding: 0 12px;">W<br />O<br />M<br />E<br />N</td><td style="vertical-align: middle; padding: 0;"><img src="https://women-stack-editor.vercel.app/assets/images/weekly-qr.jpg" alt="社群二维码" width="230" style="display: block; width: 230px; max-width: 100%; height: auto; margin: 0 auto;" /></td><td style="vertical-align: middle; text-align: center; color: #999999; letter-spacing: 2px; line-height: 1.6; padding: 0 12px;">S<br />T<br />A<br />C<br />K</td></tr></table></section>`,
-    `<section style="margin: 1em 8px; padding: 12px 8px; background: #f5f5f5; border-radius: 8px; text-align: center; line-height: 1.9; color: #333333;"><p style="margin: 0; font-weight: bold;">或者后台私信<br />“进群”<br />期待你的加入！<br />↓↓↓</p></section>`,
-  ].join(``),
+  headerHtml: [
+`<p style="text-align: center; margin: 0 auto;"><img src="https://women-stack-editor.vercel.app/assets/images/weekly-header.gif" alt="WomenStack" width="578" style="display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto;" /></p>`,
+// 本期看点 box from the template; replace the placeholder summary with
+// this issue's highlights after copying into WeChat.
+`<section style="margin: 28px 0 25px; padding: 10px 8px; border: 1px dashed #fbb90f; border-radius: 6px; background: #f7f7f7; color: #a0a0a0; line-height: 1.75; text-align: justify; letter-spacing: 1px;"><p style="margin: 0;">本期看点：</p><p style="margin: 0;">（在这里替换为本期看点内容）</p></section>`,
+].join(``),
+footerHtml: [
+`<p style="text-align: center; margin: 20px auto 0;"><img src="https://women-stack-editor.vercel.app/assets/images/womenstack-logo.png" alt="WomenStack" width="58" style="display: block; width: 58px; max-width: 100%; height: auto; margin: 0 auto; background: transparent;" /></p>`,
+`<p style="text-align: center; margin: 4px auto 1em; font-size: 1.25em; font-weight: bold; color: #000000;">写在最后</p>`,
+`<p style="margin: 0.5em 0; line-height: 1.75; color: #3e3e3e;">《巫思周刊》——由 WomenStack 百栈百盛技术社群为你精心准备的全栈技术成长读物。本周刊每周为你精选优质内容，涵盖五个特色栏目：</p>`,
+`<section style="margin: 0; padding: 24px 0; background-image: url(https://women-stack-editor.vercel.app/assets/images/weekly-columns-bg.png); background-size: 100% 100%; background-repeat: no-repeat;"><p style="text-align: center; margin: 0; line-height: 2.3; color: #3e3e3e;"><strong></strong>聚焦行业热点和最新动态<br /><strong></strong>精选优质文章和深度知识<br /><strong></strong>推荐优质项目与实战案例<br /><strong></strong>分享实用工具和提效资源<br /><strong></strong>传递书影音讯和创意灵感</p></section>`,
+`<p style="margin: 0.5em 0; line-height: 1.75; color: #3e3e3e;">期待与你一起，在严谨的技术探讨中保持开放视野，在代码之外发现更多可能性。</p>`,
+`<p style="margin: 0.5em 0; line-height: 1.75; color: #3e3e3e;">我们下周见！</p>`,
+// 往期精彩推荐: pill + link box measured from the template; replace the
+// three placeholder titles with this issue's recommended article links.
+`<p style="text-align: center; margin: 60px auto 23px;"><img src="https://women-stack-editor.vercel.app/assets/images/weekly-recommend-pill.png" alt="往期精彩推荐" width="172" style="display: block; width: 172px; max-width: 100%; height: auto; margin: 0 auto; background: transparent;" /></p>`,
+`<section style="margin: 0 0 24px; padding: 16px 14px; border: 2px solid #ffca00; border-radius: 12px; background: #ffffff;"><p style="margin: 16px 0; line-height: 2; color: #576b95;">往期文章标题一（替换为推荐链接）</p><p style="margin: 16px 0; line-height: 2; color: #576b95;">往期文章标题二（替换为推荐链接）</p><p style="margin: 16px 0; line-height: 2; color: #576b95;">往期文章标题三（替换为推荐链接）</p></section>`,
+`<section style="margin: 0; padding: 24px 0; background: #f3f3f3; text-align: center; color: #3e3e3e;">`
++ `<p style="margin: 0; font-weight: bold; line-height: 2;"><span style="color: #fbb90f;">●</span> 如果你 <span style="color: #fbb90f;">●</span></p>`
++ `<p style="margin: 18px 0 0; line-height: 2;">想成为更好的工程师<br />想探索更多技术领域<br />想认识志同道合的伙伴<br />想获得职业发展的真诚建议<br />想解决实际工作中的技术难题<br />想用自己的文章<br />点亮更多女性的技术之路<br />共同扩大女性在技术领域的声音<br />……</p>`
++ `<p style="margin: 18px 0 0; font-size: 1.125em; font-weight: bold; line-height: 1.9;">👇欢迎扫码加入我们的社群👇</p>`
++ `<p style="text-align: center; margin: 15px auto 0;"><img src="https://women-stack-editor.vercel.app/assets/images/weekly-logo-black.png" alt="WomenStack" width="58" style="display: block; width: 58px; max-width: 100%; height: auto; margin: 0 auto; background: transparent;" /></p>`
++ `<table style="margin: 10px auto 0; border-collapse: collapse;"><tr><td style="width: 81px; padding: 0;"></td><td style="vertical-align: middle; padding: 0;"><img src="https://women-stack-editor.vercel.app/assets/images/weekly-qr.jpg" alt="社群二维码" width="140" style="display: block; width: 140px; max-width: 100%; height: auto; margin: 0 auto;" /></td><td style="vertical-align: middle; padding: 0 0 0 35px;"><table style="border-collapse: collapse;"><tr><td style="vertical-align: middle; padding: 0 12px 0 0; border-right: 1px solid #cccccc; height: 55px;"></td><td style="vertical-align: middle; padding: 0 0 0 12px;"><section style="background: #000000; color: #ffffff; text-align: center; padding: 6px 8px; font-size: 0.5em; line-height: 1.5; letter-spacing: 1px;">WOMEN<br />STACK</section></td></tr></table></td></tr></table>`
++ `<p style="margin: 21px 0 0; font-size: 1.125em; font-weight: bold; line-height: 2;">或者后台私信“进群”</p>`
++ `<p style="margin: 0; font-size: 1.125em; font-weight: bold; line-height: 2;">期待你的加入！</p>`
++ `<p style="margin: 0; font-size: 0.75em; line-height: 2.2;">↓↓↓</p>`
++ `</section>`,
+].join(``),
   base: {
     '--md-primary-color': `#000000`,
     'text-align': `left`,
