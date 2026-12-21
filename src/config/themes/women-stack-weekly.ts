@@ -23,7 +23,7 @@ const defaultTheme: Theme = {
     h1: {
       'margin': `4px auto 1em`,
       'color': `hsl(var(--foreground))`,
-      'font-size': `20px`,
+      'font-size': `1.25em`,
       'font-weight': `bold`,
       'text-align': `center`,
     },
@@ -34,7 +34,7 @@ const defaultTheme: Theme = {
       // 'border-bottom': `2px solid var(--md-primary-color)`,
       'margin': `4px auto 1em`,
       'color': `hsl(var(--foreground))`,
-      'font-size': `20px`,
+      'font-size': `1.25em`,
       'font-weight': `bold`,
       'text-align': `center`,
     },
