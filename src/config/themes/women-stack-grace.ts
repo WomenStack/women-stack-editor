@@ -1,7 +1,21 @@
 import { toMerged } from 'es-toolkit'
 import defaultTheme from './default'
+import { headerGifHtml, moreContentHtml, recruitmentHtml } from './shared-footer'
 
 const graceTheme = toMerged(defaultTheme, {
+  // Fixed header/footer from the WeChat daily-article template, auto-added
+  // around the article. Font sizes stay in em (editor pipeline treats
+  // font-size numbers as em multipliers); image widths need width
+  // attributes for WeChat paste. The account card stays a manual insertion.
+  headerHtml: [
+headerGifHtml,
+].join(``),
+  footerHtml: [
+// 更多精彩内容 block measured from the daily template; replace the three
+// placeholder titles with this article's recommended links.
+`<section style="margin: 36px 0 37px; padding: 2px 0 6px 21px; border-left: 1px solid #5c7f5d;"><p style="margin: 0; font-size: 1.25em; font-weight: bold; color: #3e3e3e; line-height: 1.4;">更多精彩内容<span style="float: right; color: #f09000; font-size: 0.6em; line-height: 1;">▼<br />▼</span></p><p style="margin: 0; font-size: 1.25em; font-weight: bold; color: #3e3e3e; line-height: 1.4;">点击下方链接继续阅读</p><p style="margin: 31px 0 0; line-height: 1.75; color: #576b95;">往期文章标题一（替换为推荐链接）</p><p style="margin: 20px 0 0; line-height: 1.75; color: #576b95;">往期文章标题二（替换为推荐链接）</p><p style="margin: 20px 0 0; line-height: 1.75; color: #576b95;">往期文章标题三（替换为推荐链接）</p></section>`,
+recruitmentHtml
+].join(``),
   base: {
   },
   block: {
