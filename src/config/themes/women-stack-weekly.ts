@@ -1,3 +1,4 @@
+import { headerGifHtml, recruitmentHtml } from './shared-footer'
 import type { Theme } from '@/types'
 
 const defaultTheme: Theme = {
@@ -19,7 +20,7 @@ const defaultTheme: Theme = {
   // The WeChat account card cannot be carried by copied HTML and stays a
   // manual insertion in the backend, after this footer.
   headerHtml: [
-`<p style="text-align: center; margin: 0 auto;"><img src="https://women-stack-editor.vercel.app/assets/images/weekly-header.gif" alt="WomenStack" width="578" style="display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto;" /></p>`,
+headerGifHtml,
 // 本期看点 box from the template; replace the placeholder summary with
 // this issue's highlights after copying into WeChat.
 `<section style="margin: 28px 0 25px; padding: 10px 8px; border: 1px dashed #fbb90f; border-radius: 6px; background: #f7f7f7; color: #a0a0a0; line-height: 1.75; text-align: justify; letter-spacing: 1px;"><p style="margin: 0;">本期看点：</p><p style="margin: 0;">（在这里替换为本期看点内容）</p></section>`,
@@ -35,16 +36,7 @@ footerHtml: [
 // three placeholder titles with this issue's recommended article links.
 `<p style="text-align: center; margin: 60px auto 23px;"><img src="https://women-stack-editor.vercel.app/assets/images/weekly-recommend-pill-v3.png" alt="往期精彩推荐" width="172" style="display: block; width: 172px; max-width: 100%; height: auto; margin: 0 auto; background: transparent;" /></p>`,
 `<section style="margin: 0 0 24px; padding: 16px 14px; border: 2px solid #ffca00; border-radius: 12px; background: #ffffff;"><p style="margin: 16px 0; line-height: 2; color: #576b95;">往期文章标题一（替换为推荐链接）</p><p style="margin: 16px 0; line-height: 2; color: #576b95;">往期文章标题二（替换为推荐链接）</p><p style="margin: 16px 0; line-height: 2; color: #576b95;">往期文章标题三（替换为推荐链接）</p></section>`,
-`<section style="margin: 0; padding: 24px 0; background: #f3f3f3; text-align: center; color: #3e3e3e;">`
-+ `<p style="margin: 0; font-weight: bold; line-height: 2;"><span style="color: #f6d365; font-size: 0.5em; vertical-align: middle;">●</span> 如果你 <span style="color: #f6d365; font-size: 0.5em; vertical-align: middle;">●</span></p>`
-+ `<p style="margin: 18px 0 0; line-height: 2;">想成为更好的工程师<br />想探索更多技术领域<br />想认识志同道合的伙伴<br />想获得职业发展的真诚建议<br />想解决实际工作中的技术难题<br />想用自己的文章<br />点亮更多女性的技术之路<br />共同扩大女性在技术领域的声音<br />……</p>`
-+ `<p style="margin: 18px 0 0; font-size: 1.125em; font-weight: bold; line-height: 1.9;">👇欢迎扫码加入我们的社群👇</p>`
-+ `<p style="text-align: center; margin: 15px auto 0;"><img src="https://women-stack-editor.vercel.app/assets/images/weekly-logo-black.png" alt="WomenStack" width="58" style="display: block; width: 58px; max-width: 100%; height: auto; margin: 0 auto; background: transparent;" /></p>`
-+ `<p style="text-align: center; margin: 10px auto 0;"><img src="https://women-stack-editor.vercel.app/assets/images/weekly-spacer.png" alt="" width="47" style="display: inline-block; width: 47px; height: auto; vertical-align: middle; margin: 0;" /><img src="https://women-stack-editor.vercel.app/assets/images/weekly-qr.jpg" alt="社群二维码" width="210" style="display: inline-block; width: 210px; max-width: 100%; height: auto; vertical-align: middle; margin: 0;" /><img src="https://women-stack-editor.vercel.app/assets/images/weekly-line-badge-v2.png" alt="" width="47" style="display: inline-block; width: 47px; height: auto; vertical-align: middle; margin: 0;" /></p>`
-+ `<p style="margin: 21px 0 0; font-size: 1.125em; font-weight: bold; line-height: 2;">或者后台私信“进群”</p>`
-+ `<p style="margin: 0; font-size: 1.125em; font-weight: bold; line-height: 2;">期待你的加入！</p>`
-+ `<p style="margin: 16px 0 0; font-size: 1.125em; font-weight: bold; line-height: 1; letter-spacing: 2px;">↓↓↓</p>`
-+ `</section>`,
+recruitmentHtml,
 ].join(``),
   base: {
     '--md-primary-color': `#000000`,

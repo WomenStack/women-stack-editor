@@ -1,7 +1,22 @@
 import { toMerged } from 'es-toolkit'
 import defaultTheme from './default'
+import { moreContentHtml, recruitmentHtml } from './shared-footer'
 
 const womenStackJobs = toMerged(defaultTheme, {
+  // Fixed header/footer from the WeChat 百栈职通车 template, auto-added
+  // around the article. Shared pieces live in shared-footer.ts.
+  headerHtml: [
+`<p style="text-align: center; margin: 0 auto;"><img src="https://women-stack-editor.vercel.app/assets/images/jobs-header.png" alt="百栈职通车" width="578" style="display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto;" /></p>`,
+`<p style="margin: 20px 0; line-height: 1.75; color: #3e3e3e;">在信息纷繁的时代，找工作不该是孤单的旅程。WomenStack · 百栈百盛求职专栏，陪你一起走过校招的起点，也陪你跨越社招的转折。我们用心筛选每周的优质机会，只愿你在奔赴未来的路上，少些迷茫，多些笃定。</p>`,
+].join(``),
+  footerHtml: [
+`<p style="text-align: center; margin: 36px 0 0; line-height: 2; color: #888888; font-size: 0.875em;">作者：（填写）<br />编辑：（填写）<br />排版：（填写）</p>`,
+`<p style="text-align: center; margin: 28px auto;"><span style="display: inline-block; padding: 0.5em 0.8em; border: 4px double #52b788; border-top: 6px solid #52b788; border-radius: 6px; color: #52b788; font-size: 1.3em; font-weight: bold;">分享的光｜汇聚成路标</span></p>`,
+`<p style="margin: 0.5em 0; line-height: 1.75; color: #3e3e3e;">求职路上，有时机会转瞬即逝，有时陷阱暗藏其中。WomenStack · 百栈百盛想做的，是陪你一起看清、筛选、出发。</p>`,
+`<p style="margin: 0.5em 0; line-height: 1.75; color: #3e3e3e;">如果你也有宝贵的面试经历，或收获了好机会，想把经验分享给更多同伴；又或者你手上有内推机会，愿意和大家一起前行，欢迎留言、私信，或加入社群与我们分享。让这个专栏不止是信息汇集，更能成为大家彼此托底、相互照亮的参考坐标。（内推请后台留言，留下公司名+内推码哦）</p>`,
+moreContentHtml,
+recruitmentHtml,
+].join(``),
   base: {
   },
   block: {
