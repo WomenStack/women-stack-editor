@@ -43,7 +43,7 @@ footerHtml: [
 + `<p style="text-align: center; margin: 10px auto 0;"><img src="https://women-stack-editor.vercel.app/assets/images/weekly-spacer.png" alt="" width="47" style="display: inline-block; width: 47px; height: auto; vertical-align: middle; margin: 0;" /><img src="https://women-stack-editor.vercel.app/assets/images/weekly-qr.jpg" alt="社群二维码" width="210" style="display: inline-block; width: 210px; max-width: 100%; height: auto; vertical-align: middle; margin: 0;" /><img src="https://women-stack-editor.vercel.app/assets/images/weekly-line-badge-v2.png" alt="" width="47" style="display: inline-block; width: 47px; height: auto; vertical-align: middle; margin: 0;" /></p>`
 + `<p style="margin: 21px 0 0; font-size: 1.125em; font-weight: bold; line-height: 2;">或者后台私信“进群”</p>`
 + `<p style="margin: 0; font-size: 1.125em; font-weight: bold; line-height: 2;">期待你的加入！</p>`
-+ `<p style="margin: 0; font-size: 0.75em; line-height: 2.2;">↓↓↓</p>`
++ `<p style="margin: 16px 0 0; font-size: 1.125em; font-weight: bold; line-height: 1; letter-spacing: 2px;">↓↓↓</p>`
 + `</section>`,
 ].join(``),
   base: {
