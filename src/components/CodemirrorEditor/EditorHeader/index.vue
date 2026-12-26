@@ -9,7 +9,7 @@ import {
 
 import { useStore } from '@/stores'
 import { addPrefix, processClipboardContent } from '@/utils'
-import { ChevronDownIcon, Moon, PanelLeftClose, PanelLeftOpen, Settings, Sun } from 'lucide-vue-next'
+import { ChevronDownIcon, LinkIcon, Moon, PanelLeftClose, PanelLeftOpen, PilcrowIcon, Settings, Sun } from 'lucide-vue-next'
 
 const emit = defineEmits([`addFormat`, `formatContent`, `startCopy`, `endCopy`])
 
@@ -50,7 +50,7 @@ const store = useStore()
 
 const { isDark, isCiteStatus, isCountStatus, output, primaryColor, isOpenPostSlider, editor } = storeToRefs(store)
 
-const { toggleDark, editorRefresh, citeStatusChanged, countStatusChanged } = store
+const { toggleDark, editorRefresh, citeStatusChanged, countStatusChanged, splitParagraphs, fixLinks } = store
 
 const copyMode = useStorage(addPrefix(`copyMode`), `txt`)
 const source = ref(``)
@@ -188,6 +188,16 @@ async function copyToClipboard(text: string) {
       <Button variant="outline" @click="toggleDark()">
         <Moon v-show="isDark" class="size-4" />
         <Sun v-show="!isDark" class="size-4" />
+      </Button>
+
+      <!-- 一键分段 / 处理外链：常用排版动作，直接放工具栏一眼可见 -->
+      <Button variant="outline" @click="splitParagraphs">
+        <PilcrowIcon class="size-4" />
+        一键分段
+      </Button>
+      <Button variant="outline" @click="fixLinks">
+        <LinkIcon class="size-4" />
+        处理外链
       </Button>
 
       <!-- 复制按钮组 -->

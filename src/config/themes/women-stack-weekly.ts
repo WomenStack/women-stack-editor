@@ -1,4 +1,4 @@
-import { headerGifHtml, recruitmentHtml } from './shared-footer'
+import { creditsHtml, headerGifHtml, recruitmentHtml } from './shared-footer'
 import type { Theme } from '@/types'
 
 const defaultTheme: Theme = {
@@ -21,11 +21,9 @@ const defaultTheme: Theme = {
   // manual insertion in the backend, after this footer.
   headerHtml: [
 headerGifHtml,
-// 本期看点 box from the template; replace the placeholder summary with
-// this issue's highlights after copying into WeChat.
-`<section style="margin: 28px 0 25px; padding: 10px 8px; border: 1px dashed #fbb90f; border-radius: 6px; background: #f7f7f7; color: #a0a0a0; line-height: 1.75; text-align: justify; letter-spacing: 1px;"><p style="margin: 0;">本期看点：</p><p style="margin: 0;">（在这里替换为本期看点内容）</p></section>`,
 ].join(``),
 footerHtml: [
+creditsHtml,
 `<p style="text-align: center; margin: 20px auto 0;"><img src="https://women-stack-editor.vercel.app/assets/images/womenstack-logo.png" alt="WomenStack" width="58" style="display: block; width: 58px; max-width: 100%; height: auto; margin: 0 auto; background: transparent;" /></p>`,
 `<p style="text-align: center; margin: 4px auto 1em; font-size: 1.25em; font-weight: bold; color: #000000;">写在最后</p>`,
 `<p style="margin: 0.5em 0; line-height: 1.75; color: #3e3e3e;">《巫思周刊》——由 WomenStack 百栈百盛技术社群为你精心准备的全栈技术成长读物。本周刊每周为你精选优质内容，涵盖五个特色栏目：</p>`,
