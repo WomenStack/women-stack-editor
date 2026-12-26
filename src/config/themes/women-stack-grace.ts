@@ -1,6 +1,6 @@
 import { toMerged } from 'es-toolkit'
 import defaultTheme from './default'
-import { headerGifHtml, moreContentHtml, recruitmentHtml } from './shared-footer'
+import { creditsHtml, headerGifHtml, moreContentHtml, recruitmentHtml } from './shared-footer'
 
 const graceTheme = toMerged(defaultTheme, {
   // Fixed header/footer from the WeChat daily-article template, auto-added
@@ -11,6 +11,7 @@ const graceTheme = toMerged(defaultTheme, {
 headerGifHtml,
 ].join(``),
   footerHtml: [
+creditsHtml,
 moreContentHtml,
 recruitmentHtml
 ].join(``),

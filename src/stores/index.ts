@@ -23,6 +23,8 @@ import {
   formatDoc,
   sanitizeTitle,
 } from '@/utils'
+import { fixExternalLinks } from '@/utils/linkFix'
+import { splitLongParagraphsWithStats } from '@/utils/paragraphSplit'
 import { initRenderer } from '@/utils/renderer'
 
 import CodeMirror from 'codemirror'
@@ -221,6 +223,53 @@ export const useStore = defineStore(`store`, () => {
       editorContent.value = DEFAULT_CONTENT
     }
   })
+
+  // 一键分段：把过长段落按句号拆成三到四行一段，可用编辑器撤销恢复
+  const replaceEditorContent = (doc: string) => {
+    posts.value[currentPostIndex.value].content = doc
+    const lastLine = editor.value!.lastLine()
+    toRaw(editor.value!).replaceRange(
+      doc,
+      { line: 0, ch: 0 },
+      { line: lastLine, ch: editor.value!.getLine(lastLine).length },
+    )
+  }
+
+  const splitParagraphs = () => {
+    if (!editor.value)
+      return
+    const { text: doc, splitCount, resultCount } = splitLongParagraphsWithStats(editor.value.getValue())
+    if (!splitCount || doc === editor.value.getValue()) {
+      toast.info(`没有需要分段的长段落`)
+      return
+    }
+    replaceEditorContent(doc)
+    toast.success(`已把 ${splitCount} 个长段落拆成 ${resultCount} 段`, {
+      action: {
+        label: `撤销`,
+        onClick: () => toRaw(editor.value!).undo(),
+      },
+    })
+  }
+
+  // 处理外链：公众号链接保留文字链接，其余外链换成裸链接方便复制
+  const fixLinks = () => {
+    if (!editor.value)
+      return
+    const { text: doc, changes } = fixExternalLinks(editor.value.getValue())
+    if (!changes.length) {
+      toast.info(`没有需要处理的外链`)
+      return
+    }
+    replaceEditorContent(doc)
+    toast.success(`已处理 ${changes.length} 个外链`, {
+      description: changes.map(c => `「${c.text}」→ ${c.url}`).join(`\n`),
+      action: {
+        label: `撤销`,
+        onClick: () => toRaw(editor.value!).undo(),
+      },
+    })
+  }
 
   // 格式化文档
   const formatContent = () => {
@@ -878,6 +927,8 @@ export const useStore = defineStore(`store`, () => {
     macCodeBlockChanged,
 
     formatContent,
+    splitParagraphs,
+    fixLinks,
     exportEditorContent2HTML,
     exportEditorContent2MD,
     dowloadAsCardImage,

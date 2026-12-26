@@ -6,7 +6,7 @@
 // HTML and stays a manual insertion in the backend, after the footer.
 
 // Orange animated banner used by the weekly and daily templates.
-export const headerGifHtml = `<p style="text-align: center; margin: 0 auto;"><img src="https://women-stack-editor.vercel.app/assets/images/weekly-header.gif" alt="WomenStack" width="578" style="display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto;" /></p>`
+export const headerGifHtml = `<p style="text-align: center; margin: 0 -8px 24px;"><img src="https://women-stack-editor.vercel.app/assets/images/weekly-header.gif" alt="WomenStack" width="578" style="display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto;" /></p>`
 
 // 更多精彩内容 block (daily + jobs); replace the three placeholder titles
 // with this article's recommended links after copying into WeChat.
@@ -25,3 +25,8 @@ export const recruitmentHtml = `<section style="margin: 0; padding: 24px 0; back
 + `<p style="margin: 0; font-size: 1.125em; font-weight: bold; line-height: 2;">期待你的加入！</p>`
 + `<p style="margin: 16px 0 0; font-size: 1.125em; font-weight: bold; line-height: 1; letter-spacing: 2px;">↓↓↓</p>`
 + `</section>`
+
+// Author/editor/layout credits, identical in all three templates; replace
+// the placeholder names each issue. Measured from published articles:
+// 15px (0.9375em), #888888, centred, full-width colon.
+export const creditsHtml = `<section style="margin: 40px 0 36px; text-align: center; color: #888888; font-size: 0.9375em; line-height: 1.9;"><p style="margin: 0;">作者：名字</p><p style="margin: 0;">编辑：名字</p><p style="margin: 0;">排版：名字</p></section>`
